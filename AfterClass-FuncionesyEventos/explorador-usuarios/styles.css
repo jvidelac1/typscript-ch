@@ -1,0 +1,214 @@
+
+/* =====================================
+   PALETA DE COLORES - ESTILO CODERHOUSE
+===================================== */
+
+:root {
+    --naranja: #ff6b00;
+    --naranja-oscuro: #e85d04;
+    --rojo: #e63946;
+    --amarillo: #ffc928;
+    --negro: #171717;
+    --gris-oscuro: #292929;
+    --gris: #666666;
+    --gris-claro: #f4f4f4;
+    --blanco: #ffffff;
+}
+
+/* =====================================
+   CONFIGURACIÓN GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gris-claro);
+    color: var(--negro);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+===================================== */
+
+main {
+    max-width: 950px;
+    margin: 0 auto;
+    background: var(--blanco);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-top: 7px solid var(--naranja);
+}
+
+/* =====================================
+   TÍTULOS Y TEXTOS
+===================================== */
+
+h1 {
+    color: var(--negro);
+    font-size: 32px;
+    margin-bottom: 12px;
+    font-weight: 800;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 5px;
+    background: var(--naranja);
+    margin-top: 12px;
+    border-radius: 5px;
+}
+
+main > p {
+    color: var(--gris);
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   FORMULARIO
+===================================== */
+
+form {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #dddddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus {
+    border-color: var(--naranja);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button {
+    background: var(--naranja);
+    color: var(--blanco);
+    border: none;
+    border-radius: 8px;
+    padding: 14px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--naranja-oscuro);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(255, 107, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* =====================================
+   MENSAJES
+===================================== */
+
+#mensaje {
+    font-weight: bold;
+    margin: 20px 0;
+    color: var(--rojo);
+}
+
+/* =====================================
+   RESULTADOS
+===================================== */
+
+#resultados {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* =====================================
+   TARJETAS DE USUARIOS
+===================================== */
+
+.usuario {
+    background: var(--blanco);
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    padding: 22px;
+    border-left: 5px solid var(--naranja);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.usuario:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-left-color: var(--rojo);
+}
+
+.usuario h3 {
+    color: var(--naranja-oscuro);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.usuario p {
+    color: var(--gris);
+    font-size: 14px;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   RESPONSIVE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    main {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    #resultados {
+        grid-template-columns: 1fr;
+    }
+}
